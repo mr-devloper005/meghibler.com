@@ -3,16 +3,16 @@ import { slot4BrandConfig } from '@/editable/theme/brand.config'
 export const pagesContent = {
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
-      description: 'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
-      openGraphTitle: 'Stories, visuals, and discoverable content',
-      openGraphDescription: 'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
-      keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
+      title: 'Independent work, people, and ideas',
+      description: 'Discover freelancer profiles, visual work, useful resources, and clear ideas for independent careers.',
+      openGraphTitle: 'Independent work, people, and ideas',
+      openGraphDescription: 'Meet skilled independents and explore the work, resources, and thinking they share.',
+      keywords: ['freelancer profiles', 'independent work', 'creative portfolio', 'freelance resources'],
     },
     hero: {
-      badge: 'Latest stories and visuals',
-      title: ['A thoughtful home for', 'stories, visuals, and discovery.'],
-      description: 'Explore fresh articles, image-led posts, and discoverable content across the platform through a calmer and clearer browsing experience.',
+      badge: 'Independent work journal',
+      title: ['Make good work.', 'Find good people.'],
+      description: 'A bold visual index of freelance people, projects, practical resources, and ideas worth carrying into your next move.',
       primaryCta: { label: 'Read latest stories', href: '/article' },
       secondaryCta: { label: 'Explore visuals', href: '/image' },
       searchPlaceholder: 'Search stories, visuals, listings, and more',
