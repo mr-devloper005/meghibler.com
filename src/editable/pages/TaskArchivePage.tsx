@@ -202,27 +202,20 @@ function CardArrow({ label }: { label: string }) {
   )
 }
 
-// Yelp-style red star ratings. Prefers real rating/review fields, falls back to
-// a stable derived value so the UI always reads well (wire to real data later).
-const hashStr = (value: string) => {
-  let h = 0
-  for (let i = 0; i < value.length; i += 1) h = (h * 31 + value.charCodeAt(i)) >>> 0
-  return h
-}
 const ratingOf = (post: SitePost) => {
   const real = Number(getContent(post).rating)
-  if (real >= 1 && real <= 5) return Math.round(real * 10) / 10
-  return Math.round((3.7 + (hashStr(post.slug || post.id || post.title || 'x') % 13) / 10) * 10) / 10
+  return real >= 1 && real <= 5 ? Math.round(real * 10) / 10 : 0
 }
 const reviewsOf = (post: SitePost) => {
   const real = Number(getContent(post).reviewCount ?? getContent(post).reviews)
-  if (real > 0) return Math.floor(real)
-  return 6 + (hashStr((post.slug || post.title || 'x') + 'r') % 480)
+  return real > 0 ? Math.floor(real) : 0
 }
 
 function RatingLine({ post, center = false }: { post: SitePost; center?: boolean }) {
   const rating = ratingOf(post)
+  if (!rating) return null
   const filled = Math.round(rating)
+  const reviews = reviewsOf(post)
   return (
     <div className={`mt-2.5 flex items-center gap-2 ${center ? 'justify-center' : ''}`}>
       <span className="inline-flex items-center gap-[3px]">
@@ -231,7 +224,7 @@ function RatingLine({ post, center = false }: { post: SitePost; center?: boolean
         ))}
       </span>
       <span className="text-sm font-semibold text-[var(--tk-text)]">{rating.toFixed(1)}</span>
-      <span className="text-sm text-[var(--tk-muted)]">({reviewsOf(post)})</span>
+      {reviews ? <span className="text-sm text-[var(--tk-muted)]">({reviews})</span> : null}
     </div>
   )
 }
